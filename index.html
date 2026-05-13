@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASCII Banner</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0b1120;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;color:white}
+.card{background:#151b2b;padding:20px;border-radius:12px;border:1px solid #2d3748;width:100%;max-width:500px}
+h2{color:#60a5fa;margin-bottom:15px;text-align:center}
+input{width:100%;padding:10px;background:#0d1321;border:1px solid #334155;color:white;border-radius:6px;margin-bottom:10px}
+pre{background:#0d1321;padding:15px;border-radius:8px;font-family:monospace;font-size:14px;color:#10b981;overflow-x:auto;white-space:pre;min-height:100px;line-height:1.2}
+.btns{display:flex;gap:8px;margin-top:10px}
+button{flex:1;padding:8px;background:#334155;color:white;border:none;border-radius:6px;cursor:pointer}
+button:hover{background:#475569}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>🔤 ASCII Banner Generator</h2>
+  <input type="text" id="txt" value="HELLO" maxlength="15" oninput="render()">
+  <pre id="out"></pre>
+  <div class="btns"><button onclick="copy()">📋 Nusxalash</button><button onclick="document.getElementById('txt').value='';render()">🗑 Tozalash</button></div>
+</div>
+<script>
+const F={H:["#   #","#   #","#####","#   #","#   #"],E:["#####","#    ","#####","#    ","#####"],L:["#    ","#    ","#    ","#    ","#####"],O:[" ### ","#   #","#   #","#   #"," ### "],A:["  #  "," # # ","#####","#   #","#   #"]};
+function render(){
+  const t=document.getElementById('txt').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  let lines=["","","","",""];
+  t.split('').forEach(c=>{
+    const f=F[c]||["     ","     ","     ","     ","     "];
+    f.forEach((r,i)=>lines[i]+=r+" ");
+  });
+  document.getElementById('out').textContent=lines.join('\n');
+}
+function copy(){navigator.clipboard.writeText(document.getElementById('out').textContent);alert('Nusxalandi!')}
+render();
+</script>
+</body>
+</html>
